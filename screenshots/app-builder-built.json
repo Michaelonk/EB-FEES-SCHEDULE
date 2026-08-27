@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Eaglebreed Fees",
+      "hasCanvas": false,
+      "bodyTextLen": 2089,
+      "bodyTextHash": "6b879fae1bd8ae611c8532b71e45ee0bc560f69817e04fdbea20c6fac2525116",
+      "bodyTextPrefix": "EAGLEBREED SCHOOL Fees Schedule Old Pupils · First Term 2026/202",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Eaglebreed Fees",
+      "hasCanvas": false,
+      "bodyTextLen": 1598,
+      "bodyTextHash": "493afff8e1f275ae2333887d0bf12ae28a7880e0a554892a1699f9584edd7016",
+      "bodyTextPrefix": "EAGLEBREED SCHOOL Fees Schedule Old Pupils · First Term 2026/202",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

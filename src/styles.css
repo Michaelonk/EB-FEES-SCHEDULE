@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f2eee6;
+  --color-bg-warm: #e8e1d4;
+  --color-surface: #faf7f1;
+  --color-surface-2: #fffdf8;
+  --color-ink: #1c1914;
+  --color-ink-soft: #3a342c;
+  --color-muted: #6a6358;
+  --color-faint: #8a8276;
+  --color-line: #d6cfc2;
+  --color-line-strong: #b9b0a0;
+  --color-navy: #2a3d4f;
+  --color-navy-deep: #1c2c3a;
+  --color-navy-fg: #f4efe6;
+  --color-accent: #2a3d4f;
+  --color-accent-fg: #f4efe6;
+  --color-danger: #8a3a32;
+  --color-success: #2f5d45;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-sans: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  --shadow-border:
+    0px 0px 0px 1px rgba(28, 25, 20, 0.06),
+    0px 1px 2px -1px rgba(28, 25, 20, 0.06),
+    0px 2px 4px 0px rgba(28, 25, 20, 0.04);
+  --shadow-border-hover:
+    0px 0px 0px 1px rgba(28, 25, 20, 0.1),
+    0px 1px 2px -1px rgba(28, 25, 20, 0.08),
+    0px 4px 10px 0px rgba(28, 25, 20, 0.06);
+  --shadow-lift:
+    0px 0px 0px 1px rgba(28, 25, 20, 0.06),
+    0px 8px 24px -8px rgba(28, 25, 20, 0.12);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-family: var(--font-display);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236a6358' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 6l4 4 4-4'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break {
+    break-inside: avoid;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
