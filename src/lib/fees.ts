@@ -9,7 +9,10 @@ export type ClassId =
   | "primary-2-3"
   | "primary-1-3"
   | "primary-4"
-  | "primary-5-6";
+  | "primary-5-6"
+  | "jss-1"
+  | "jss-2"
+  | "jss-3";
 
 export type FeeKey =
   | "form"
@@ -52,6 +55,9 @@ export const CLASS_ORDER: Record<ClassId, number> = {
   "primary-2-3": 5,
   "primary-4": 6,
   "primary-5-6": 7,
+  "jss-1": 8,
+  "jss-2": 9,
+  "jss-3": 10,
 };
 
 export const FEE_ROWS_OLD: FeeRow[] = [
@@ -150,6 +156,25 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       coding: 8_000,
       pta: 5_000,
     }),
+    makeClass("jss-1", "JSS 1", false, {
+      tuition: 120_500,
+      books: 56_500,
+      coding: 8_000,
+      pta: 5_000,
+    }),
+    makeClass("jss-2", "JSS 2", false, {
+      tuition: 121_500,
+      books: 57_500,
+      coding: 8_000,
+      pta: 5_000,
+    }),
+    makeClass("jss-3", "JSS 3", false, {
+      tuition: 123_500,
+      books: 59_500,
+      lesson: 10_000,
+      coding: 8_000,
+      pta: 5_000,
+    }),
   ],
   new: [
     makeClass("playgroup", "Playgroup", false, {
@@ -212,6 +237,34 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       coding: 8_000,
       pta: 5_000,
     }),
+    makeClass("jss-1", "JSS 1", false, {
+      form: 5_000,
+      tuition: 120_500,
+      books: 56_500,
+      uniform: 49_000,
+      devLevy: 10_000,
+      coding: 8_000,
+      pta: 5_000,
+    }),
+    makeClass("jss-2", "JSS 2", false, {
+      form: 5_000,
+      tuition: 121_500,
+      books: 57_500,
+      uniform: 49_000,
+      devLevy: 10_000,
+      coding: 8_000,
+      pta: 5_000,
+    }),
+    makeClass("jss-3", "JSS 3", false, {
+      form: 5_000,
+      tuition: 123_500,
+      books: 59_500,
+      uniform: 49_000,
+      devLevy: 10_000,
+      lesson: 10_000,
+      coding: 8_000,
+      pta: 5_000,
+    }),
   ],
 };
 
@@ -247,13 +300,14 @@ export const COHORT_META: Record<
 > = {
   old: {
     label: "Old pupils",
-    blurb: "Primary 5–6 is billed as one band, the same way Primary 2–3 is grouped.",
+    blurb:
+      "Primary 5–6 is billed as one band, the same way Primary 2–3 is grouped. JSS 1–3 are billed individually.",
     tableNote: "First term · returning pupils · amounts in naira",
   },
   new: {
     label: "New pupils",
     blurb:
-      "Primary 5–6 is billed as one band, like Primary 1–3. Form and a one-time development levy apply to new enrolments.",
+      "Primary 5–6 is billed as one band, like Primary 1–3. JSS 1–3 are billed individually. Form and a one-time development levy apply to new enrolments.",
     tableNote: "First term · new pupils · amounts in naira",
   },
 };
@@ -417,3 +471,31 @@ export function newPupilId(): string {
   }
   return `p-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
+
+export type SchoolClub = {
+  id: string;
+  label: string;
+  amount: number;
+};
+
+export const CLUBS: SchoolClub[] = [
+  { id: "readers", label: "Readers", amount: 8_000 },
+  { id: "scrabble", label: "Scrabble", amount: 8_000 },
+  { id: "french", label: "French", amount: 8_000 },
+  { id: "home-makers", label: "Home Makers", amount: 10_000 },
+  { id: "chess", label: "Chess", amount: 10_000 },
+  { id: "football", label: "Football", amount: 10_000 },
+  { id: "stem", label: "STEM", amount: 10_000 },
+  { id: "taekwondo", label: "Taekwondo", amount: 12_000 },
+  { id: "ballet", label: "Ballet", amount: 10_000 },
+  { id: "elocution", label: "Elocution", amount: 10_000 },
+  { id: "graphics-animation", label: "Graphics & Animation", amount: 12_000 },
+];
+
+export const CLUBS_MAX_PER_PUPIL = 2;
+
+/** Clubs are paid to either of these two accounts only — not Jaiz, not FCMB. */
+export const CLUB_ACCOUNT_IDS: ReadonlyArray<BankAccount["id"]> = [
+  "zenith",
+  "fidelity",
+];

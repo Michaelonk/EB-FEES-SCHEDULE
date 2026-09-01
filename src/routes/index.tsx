@@ -4,6 +4,7 @@ import { Crest } from "@/components/crest";
 import { FamilyBill } from "@/components/family-bill";
 import { FamilyProvider } from "@/components/family-context";
 import { PaymentAccounts } from "@/components/payment-accounts";
+import { SchoolClubs } from "@/components/school-clubs";
 import { SiteHeader } from "@/components/site-header";
 import { MOTTO } from "@/lib/fees";
 
@@ -18,6 +19,7 @@ function Home() {
           <ClassExplorer />
           <FamilyBill />
           <PaymentAccounts />
+          <SchoolClubs />
         </main>
         <footer className="border-t border-line">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
