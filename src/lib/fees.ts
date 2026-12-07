@@ -128,13 +128,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       books: 0,
       pta: 5_000,
     }),
-    makeClass("primary-1", "Primary 1", false, {
-      tuition: 99_500,
-      books: 0,
-      coding: 10_000,
-      pta: 5_000,
-    }),
-    makeClass("primary-2-3", "Primary 2–3", true, {
+    makeClass("primary-1-3", "Primary 1–3", true, {
       tuition: 99_500,
       books: 0,
       coding: 10_000,
@@ -275,10 +269,9 @@ export function classExists(cohort: Cohort, classId: ClassId): boolean {
 
 export function remapClass(cohort: Cohort, classId: ClassId): ClassId {
   if (classExists(cohort, classId)) return classId;
-  if (cohort === "new" && (classId === "primary-1" || classId === "primary-2-3")) {
+  if (classId === "primary-1" || classId === "primary-2-3") {
     return "primary-1-3";
   }
-  if (cohort === "old" && classId === "primary-1-3") return "primary-1";
   return SCHEDULES[cohort][0]!.id;
 }
 
@@ -298,7 +291,7 @@ export const COHORT_META: Record<
   old: {
     label: "Old pupils",
     blurb:
-      "Primary 5–6 is billed as one band, the same way Primary 2–3 is grouped. JSS 1–3 are billed individually. Books and uniform are not charged this term.",
+      "Primary 1–3 and Primary 5–6 are each billed as one band. JSS 1–3 are billed individually. Books and uniform are not charged this term.",
     tableNote: "Second term · returning pupils · amounts in naira",
   },
   new: {
