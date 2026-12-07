@@ -485,7 +485,6 @@ export const CLUBS: SchoolClub[] = [
   { id: "stem", label: "STEM", amount: 10_000 },
   { id: "taekwondo", label: "Taekwondo", amount: 12_000 },
   { id: "ballet", label: "Ballet", amount: 10_000 },
-  { id: "elocution", label: "Elocution", amount: 10_000 },
   { id: "graphics-animation", label: "Graphics & Animation", amount: 12_000 },
 ];
 
