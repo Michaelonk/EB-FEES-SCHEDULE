@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { SESSION } from "@/lib/fees";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Eaglebreed Fees";
@@ -13,8 +14,7 @@ export const Route = createRootRoute({
       { title: APP_NAME },
       {
         name: "description",
-        content:
-          "Eaglebreed School fees schedule for old and new pupils — First Term 2026/2027. View class fees, build a family bill, and copy payment accounts.",
+        content: `Eaglebreed School fees schedule for old and new pupils — ${SESSION}. View class fees, build a family bill, and copy payment accounts.`,
       },
       { name: "theme-color", content: "#2a3d4f" },
     ],

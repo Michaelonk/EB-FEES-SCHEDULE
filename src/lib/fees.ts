@@ -62,8 +62,6 @@ export const CLASS_ORDER: Record<ClassId, number> = {
 
 export const FEE_ROWS_OLD: FeeRow[] = [
   { key: "tuition", label: "Tuition" },
-  { key: "books", label: "Books" },
-  { key: "uniform", label: "Uniform" },
   { key: "lesson", label: "Lesson" },
   { key: "coding", label: "Coding & Robotics" },
   { key: "pta", label: "PTA Levy" },
@@ -112,67 +110,66 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
   old: [
     makeClass("playgroup", "Playgroup", false, {
       tuition: 80_000,
-      books: 24_000,
+      books: 0,
       pta: 5_000,
     }),
     makeClass("pre-nursery", "Pre-Nursery", false, {
       tuition: 86_500,
-      books: 29_000,
+      books: 0,
       pta: 5_000,
     }),
     makeClass("nursery-1", "Nursery 1", false, {
       tuition: 89_500,
-      books: 31_000,
+      books: 0,
       pta: 5_000,
     }),
     makeClass("nursery-2", "Nursery 2", false, {
       tuition: 92_500,
-      books: 33_000,
+      books: 0,
       pta: 5_000,
     }),
     makeClass("primary-1", "Primary 1", false, {
       tuition: 99_500,
-      books: 44_000,
-      uniform: 15_000,
-      coding: 8_000,
+      books: 0,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("primary-2-3", "Primary 2–3", true, {
       tuition: 99_500,
-      books: 44_000,
-      coding: 8_000,
+      books: 0,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("primary-4", "Primary 4", false, {
       tuition: 103_500,
-      books: 47_000,
-      coding: 8_000,
+      books: 0,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("primary-5-6", "Primary 5–6", true, {
       tuition: 105_500,
-      books: 49_000,
+      books: 0,
       lesson: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-1", "JSS 1", false, {
       tuition: 120_500,
-      books: 56_500,
-      coding: 8_000,
+      books: 0,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-2", "JSS 2", false, {
       tuition: 121_500,
-      books: 57_500,
-      coding: 8_000,
+      books: 0,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-3", "JSS 3", false, {
       tuition: 123_500,
-      books: 59_500,
+      books: 0,
       lesson: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
   ],
@@ -215,7 +212,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       books: 44_000,
       uniform: 37_000,
       devLevy: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("primary-4", "Primary 4", false, {
@@ -224,7 +221,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       books: 47_000,
       uniform: 37_000,
       devLevy: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("primary-5-6", "Primary 5–6", true, {
@@ -234,7 +231,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       uniform: 37_000,
       devLevy: 10_000,
       lesson: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-1", "JSS 1", false, {
@@ -243,7 +240,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       books: 56_500,
       uniform: 49_000,
       devLevy: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-2", "JSS 2", false, {
@@ -252,7 +249,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       books: 57_500,
       uniform: 49_000,
       devLevy: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
     makeClass("jss-3", "JSS 3", false, {
@@ -262,7 +259,7 @@ export const SCHEDULES: Record<Cohort, ClassFees[]> = {
       uniform: 49_000,
       devLevy: 10_000,
       lesson: 10_000,
-      coding: 8_000,
+      coding: 10_000,
       pta: 5_000,
     }),
   ],
@@ -290,7 +287,7 @@ export function getClass(cohort: Cohort, classId: ClassId): ClassFees {
   return SCHEDULES[cohort].find((c) => c.id === id)!;
 }
 
-export const SESSION = "First Term 2026/2027";
+export const SESSION = "Second Term 2026/2027";
 export const SCHOOL = "Eaglebreed School";
 export const MOTTO = "Education for Innovation";
 
@@ -301,14 +298,14 @@ export const COHORT_META: Record<
   old: {
     label: "Old pupils",
     blurb:
-      "Primary 5–6 is billed as one band, the same way Primary 2–3 is grouped. JSS 1–3 are billed individually.",
-    tableNote: "First term · returning pupils · amounts in naira",
+      "Primary 5–6 is billed as one band, the same way Primary 2–3 is grouped. JSS 1–3 are billed individually. Books and uniform are not charged this term.",
+    tableNote: "Second term · returning pupils · amounts in naira",
   },
   new: {
     label: "New pupils",
     blurb:
       "Primary 5–6 is billed as one band, like Primary 1–3. JSS 1–3 are billed individually. Form and a one-time development levy apply to new enrolments.",
-    tableNote: "First term · new pupils · amounts in naira",
+    tableNote: "Second term · new pupils · amounts in naira",
   },
 };
 

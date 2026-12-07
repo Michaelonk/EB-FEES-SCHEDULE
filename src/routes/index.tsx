@@ -6,7 +6,7 @@ import { FamilyProvider } from "@/components/family-context";
 import { PaymentAccounts } from "@/components/payment-accounts";
 import { SchoolClubs } from "@/components/school-clubs";
 import { SiteHeader } from "@/components/site-header";
-import { MOTTO } from "@/lib/fees";
+import { MOTTO, SESSION } from "@/lib/fees";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -33,9 +33,9 @@ function Home() {
               </div>
             </div>
             <p className="max-w-md text-sm text-muted">
-              First term 2026/2027. Switch between old and new pupils at the
-              top. Primary 5–6 is a combined band on both schedules. PTA levy
-              is paid only to FCMB 6165032019.
+              {SESSION}. Switch between old and new pupils at the top. Primary
+              5–6 is a combined band on both schedules. PTA levy is paid only
+              to FCMB 6165032019.
             </p>
           </div>
         </footer>
